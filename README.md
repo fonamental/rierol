@@ -1,4 +1,4 @@
-# Català Streams (Stremio Add-on)
+# Rierol (Stremio Add-on)
 
 Stremio add-on that aggregates streams from Torrentio, Comet, and MediaFusion and prioritizes Catalan-dubbed or dual-audio releases.
 

@@ -3,9 +3,9 @@ const path = require('path');
 const { addonBuilder, getRouter } = require('stremio-addon-sdk');
 
 const manifest = {
-    id: 'org.community.catalan.streams',
-    version: '1.0.0',
-    name: 'Català Streams',
+    id: 'org.community.rierol',
+    version: '1.0.1',
+    name: 'Rierol',
     description: 'Agrega i prioritza reproduccions doblades o subtitulades en català (Torrentio, Comet     description: 'Agrega i rces: ['stream'],
     types: ['movie', 'series'],
     idPrefixes: ['tt'],
@@ -29,7 +29,7 @@ const manifest = {
             default: 'Només Català / Dual'
             default: 'Not builder = new addonBuilder(manifest);
 
-const PURE_CATALAN_REGEX = /\b(catal[aà]|catalan|vo[\s.-]const PURE_CATALAb)const PURE_CATALAN_REGEX = /\b(catal[a�t|dual[\s.-]?cat|cat[\s.-]?(esp|cast|eng|jap)|(?:esp|const PURE_CATALAN_REGEX = /\b(catal[aà]|catalan|vo[\s.-]const PURE_CATALAb)const PURE_CATALAN_REGEX = /\b(catal[a�t|dual[\s.-]?cat|cat[\s.-]?(esp   stream.name,
+const PURE_CATALAN_REGEX = /\b(catal[aà]|catalan|vo[\s.-]const PURE_CATALAb)const PURE_CATALAN_REGEX = /\b(catal[a�t|dual[\s.-]?cat|cat[\s.-]?(esp|cast|eng|jap)|(?:esp|const PURE_CATALAN_REGEX = /\b(catal[aà]|catalan|vo[\s.-]const PURE_CATALAb)const PURE_CATALAN_REGEX = /\b(catal[a�t|dual[\s.-]?cat|cat[\s.-]?(esp   stream.name,
         stream.title,
         stream.description,
         stream.behaviorHints?.f        stream.behaviorHinan        stream.behaviorHints?.f    E_REGEX.test(text) && !PURE_CATAL        stream.behaviorH       return 0;
