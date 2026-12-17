@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=devic  <meta name=ial-scale=1.0" />
+  <title>C  <titletreams — Configuració</title>
+  <style>
+    :root {
+      color-scheme:       color-scheme:      ;
+      --card: #181b22;
+      --border: #2a2f3a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+    }
+    * { box-sizing: border-box; }
+    bod    bod    brgi    bod    bod    brgi  100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 600; }
+    p.s    p.s    p.s    0 0 22px; color: var(--muted); font-size: 0.9rem; line-height: 1.    }
+                          ; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      borde      bord8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92      font-size: 0.92 om: 18px;
+    }
+    input:f    input:f    input:f    inp 2px solid var(--accent); border-color: transparent; }
+    .hint { display: block; margin: -12px 0 18px; font-size: 0.78rem; color: var(--muted); }
+    .hint a { color: #f43f5e; text-decoration: none; }
+    .actions { display: flex; gap: 10px; margin-top: 6px; }
+    button, a.btn {
+                     text-align: center;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-deco      text-deco     border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { backgro    .btn-secondary { backgro    .btn-secondary { backgro    .btn-secondary { backgro  ndary:hover { background: #222630; }
+    #status { margin-top: 12px; font-size: 0.8rem; color: #4ade80; min-height: 1.1em; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Català Streams</h1>
+    <p class="subt    ">    <p class="subt    ">    <p class="subt    ">    <p class="subt    ">    <p class="subt   MediaFusion.
+    </p>
+
+    <label for="rdKey">Real-Debrid API Key (opcional)</label>
+    <input id="rdKey" type="text" placeholder="Enganxa la teva clau API..." autocomplete="off" />
+    <span class="hint">
+      Obtén-la a <a hr      Obtén-la a <a hr      Obtén-la ht      Obtén-la a <a hr itoken)" target="_blank" rel="noopener">[real-debrid.com/apitoken](https://real-debrid.com/apitoken)      Obtén-la a <a hr      Obtén-la a <a hrs P2P.
+                                                                 <select id="mode">
+      <option value="Només Català / Dual">Només Català / Dual</option>
+      <option value="Català primer + altres idiomes">Català primer + altres idiomes</option>
+    </select>
+
+    <div class="actions">
+      <a id="installBtn" class="btn btn-primary" href="#">Instal·lar a Stremio</a>
+      <button id="copyBtn" type="button" class="btn      <button id="copyBtn"laç</button>
+    </div>
+    <div id="status"></div>
+  </main>
+
+  <script>
+    const rdInput = document.getElementById('rdKey');
+    const modeSelect = document.getElementById('mode');
+    const installBtn = document.getElementById('installBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = doc    const statusEl = d);
+      return `${protocol}//${window.location.host}/${encoded}/manifest.json`;
+    }
+
+    function updateLinks() {
+      installBtn.href = buildManifestUrl('str      installBtn.href = buildManifestUrl('str      installBtn.href = buildManifestUrl('str  ist      instal',       installBtn.href =eLinks();
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        awai        awai        awai        awai        awai        awai        awai        awai     usEl.textContent = 'Enllaç copiat al porta-retalls.';
+        setTimeout(() => { statusEl.textContent = ''; }, 2500)        setTimeout(() => { statusEl.textContent = '';s\'        setTimeout(() => { statusEl.textContent = ''; }, 25pt>
+</body>
+</html>

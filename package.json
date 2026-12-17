@@ -1,0 +1,11 @@
+{
+  "name": "stremio-catalan-addon",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.x"
+  },
+  "dependencies": {
+    "stremio-addon-sdk": "^1.6.10"
+  }
+}
