@@ -50,9 +50,10 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
       margin: 0;
       min-height: 100vh;
       display: grid;
-               ms: center;
+      place-items: center;
       background: var(--bg);
-                                  nt-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 24px;
     }
     .card {
@@ -64,20 +65,26 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
       padding: 28px;
     }
     h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 600; }
-    p.subtitle { margin: 0 0 22px; col r:     p.subtitle { margin: 0 0 22px; co-height: 1.45; }
-    label     label     label     lze: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+    p.subtitle { margin: 0 0 22px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
     input, select {
-                                          x;
-      border-radius: 8p      border-radius: 8p id var(--border);
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--text)      color: var(--0.92      color: var(--texom: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
-    input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent;     input:focudisplay: block; margin: -12px 0 18px; font-size: 0.78rem; color: var(--muted); }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .hint { display: block; margin: -12px 0 18px; font-size: 0.78rem; color: var(--muted); }
     .hint a { color: #f43f5e; text-decoration: none; }
     .actions { display: flex; gap: 10px; margin-top: 6px; }
     button, a.btn {
       flex: 1;
-      text-align: center;      text-alig 11px 14px;
+      text-align: center;
+      padding: 11px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -88,7 +95,7 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-second    .btn-second   ound: #222630; }
+    .btn-secondary:hover { background: #222630; }
     #status { margin-top: 12px; font-size: 0.8rem; color: #4ade80; min-height: 1.1em; text-align: center; }
   </style>
 </head>
@@ -103,7 +110,9 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
     <input id="rdKey" type="text" placeholder="Enganxa la teva clau API..." autocomplete="off" />
     <span class="hint">
       Obtén-la a <a href="https://real-debrid.com/apitoken" target="_blank" rel="noopener">real-debrid.com/apitoken</a>. Si ho deixes buit, s'utilitzaran torrents P2P.
-    <    <    <    <    < r="mode">Mode de filtratge</label>
+    </span>
+
+    <label for="mode">Mode de filtratge</label>
     <select id="mode">
       <option value="Només Català / Dual">Només Català / Dual</option>
       <option value="Català primer + altres idiomes">Català primer + altres idiomes</option>
@@ -117,7 +126,13 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
   </main>
 
   <script>
-    const rdInput = docum    const rdInput = docum    const rdInput = docum    const rdInput = docum    const rdInput = docum  Btn = documen    const rdInput = docum    const rdInput = docum    const .g    const rdInput = docum    const rdInput = docum    const rdInput = docum    const rdInput =n buildManifestUrl(protocol) {
+    const rdInput = document.getElementById('rdKey');
+    const modeSelect = document.getElementById('mode');
+    const installBtn = document.getElementById('installBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusEl = document.getElementById('status');
+
+    function buildManifestUrl(protocol) {
       const config = {
         rdKey: rdInput.value.trim(),
         mode: modeSelect.value
@@ -131,13 +146,13 @@ const CONFIGURE_HTML = `<!DOCTYPE html>
     }
 
     rdInput.addEventListener('input', updateLinks);
-    modeSelect.addEventListener(    modeSelect.addEvent
+    modeSelect.addEventListener('change', updateLinks);
     updateLinks();
 
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildManifestUrl(window.location.protocol));
-        statusE        statusE        stcopiat al porta-retalls.';
+        statusEl.textContent = 'Enllaç copiat al porta-retalls.';
         setTimeout(() => { statusEl.textContent = ''; }, 2500);
       } catch {
         statusEl.textContent = "No s'ha pogut copiar automàticament.";
@@ -156,7 +171,7 @@ function scoreCatalanStream(stream) {
     stream.name,
     stream.title,
     stream.description,
-    stream.b   viorHints?.filename
+    stream.behaviorHints?.filename
   ].filter(Boolean).join(' ');
 
   if (FALSE_POSITIVE_REGEX.test(text) && !PURE_CATALAN_REGEX.test(text)) return 0;
@@ -165,19 +180,28 @@ function scoreCatalanStream(stream) {
   return 0;
 }
 
-function getTorrentioUrl(type,functioney) function getTorrentioUrl(type,functioney) function getTorrentioUrl(type,functioney) funtifunction getTorrentioUrl(type,functioney) function getTeam/${type}/${encodedId}.json`;
+function getTorrentioUrl(type, id, rdKey) {
+  const encodedId = encodeURIComponent(id);
+  if (rdKey) {
+    return `https://torrentio.strem.fun/realdebrid=${encodeURIComponent(rdKey)}/stream/${type}/${encodedId}.json`;
   }
   return `https://torrentio.strem.fun/stream/${type}/${encodedId}.json`;
 }
 
 function getCometUrl(type, id, rdKey) {
-  const encodedId = encodeUR  const en(id);
+  const encodedId = encodeURIComponent(id);
   const cometConfig = {
     maxResultsPerResolution: 0,
     maxSize: 0,
     cachedOnly: false,
-                                                                                                                     :                                                     languages: { exclude: [], preferred: ['ca', 'es', 'en'] },             ons: {},
-    options:     options:     optionder: -10000000000,
+    removeTrash: true,
+    debridServices: rdKey ? [{ service: 'realdebrid', apiKey: rdKey }] : [],
+    enableTorrent: !rdKey,
+    scrapeDebridAccountTorrents: false,
+    languages: { exclude: [], preferred: ['ca', 'es', 'en'] },
+    resolutions: {},
+    options: {
+      remove_ranks_under: -10000000000,
       allow_english_in_languages: true,
       remove_unknown_languages: false
     }
@@ -195,9 +219,10 @@ async function getMediaFusionUrl(type, id, rdKey) {
   if (!mediaFusionTokenCache.has(cacheKey)) {
     const mfConfig = rdKey
       ? {
-          strea          strea          strea        'realdebrid',
+          streaming_provider: {
+            service: 'realdebrid',
             token: rdKey,
-                            _streams: false
+            only_show_cached_streams: false
           }
         }
       : {};
@@ -209,17 +234,21 @@ async function getMediaFusionUrl(type, id, rdKey) {
       signal: AbortSignal.timeout(4000)
     });
 
-    if (!res.ok) throw n    if (!res.ok) throw n    if (!res.ok) throw n    i   const data = await res.json();
-    if (    if (    if (    if (    if (    ('Missin   ncrypted_str');
+    if (!res.ok) throw new Error(`MediaFusion encrypt HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data.encrypted_str) throw new Error('Missing encrypted_str');
     mediaFusionTokenCache.set(cacheKey, data.encrypted_str);
   }
 
   return `https://mediafusion.elfhosted.com/${mediaFusionTokenCache.get(cacheKey)}/stream/${type}/${encodedId}.json`;
 }
 
-async function fetcasync function fetcasync function fetcasync funct = [
-    fetch(getTorrentioUrl(type, id, rdKey)    fetch(getTorrentioUrl(type, ieout(7000),
-      headers: { Accept: 'application      headers: { Accept: => (r.ok ? r.json() : { streams: [] })),
+async function fetchFromAllScrapers(type, id, rdKey) {
+  const tasks = [
+    fetch(getTorrentioUrl(type, id, rdKey), {
+      signal: AbortSignal.timeout(7000),
+      headers: { Accept: 'application/json' }
+    }).then((r) => (r.ok ? r.json() : { streams: [] })),
 
     fetch(getCometUrl(type, id, rdKey), {
       signal: AbortSignal.timeout(7000),
@@ -228,7 +257,8 @@ async function fetcasync function fetcasync function fetcasync funct = [
 
     getMediaFusionUrl(type, id, rdKey)
       .then((url) =>
-                                                       out(7000),
+        fetch(url, {
+          signal: AbortSignal.timeout(7000),
           headers: { Accept: 'application/json' }
         })
       )
@@ -236,8 +266,9 @@ async function fetcasync function fetcasync function fetcasync funct = [
   ];
 
   const results = await Promise.allSettled(tasks);
-  const  const  const  const  const  const  const  const  const  const  cons)
-    .flatMap((res) => (Array.isArray(res.value.streams) ? res  alue.streams : []));
+  const allStreams = results
+    .filter((res) => res.status === 'fulfilled')
+    .flatMap((res) => (Array.isArray(res.value.streams) ? res.value.streams : []));
 
   const seen = new Set();
   return allStreams.filter((stream) => {
@@ -257,7 +288,9 @@ function sendJson(res, status, data) {
 }
 
 function parseConfigFromSegment(segment) {
-  if (!  if (!  if (!  if (!  if (!  if (! rn   if (!  if (!  if IComponent(segment));
+  if (!segment) return {};
+  try {
+    return JSON.parse(decodeURIComponent(segment));
   } catch {
     return {};
   }
@@ -265,7 +298,8 @@ function parseConfigFromSegment(segment) {
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') {
-    res.    res.    res.    res.    res.    res.    res.    relow-Origin', '*');
+    res.statusCode = 204;
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Headers', '*');
     res.end();
     return;
@@ -286,17 +320,26 @@ module.exports = async (req, res) => {
   }
 
   const streamIdx = segments.indexOf('stream');
-  if (streamIdx !== -1 && segments.length >=   if (streamIdx !== -1 && segments.length >=   if (x > 0 ? segments[streamIdx - 1] : null;
+  if (streamIdx !== -1 && segments.length >= streamIdx + 3) {
+    const configSegment = streamIdx > 0 ? segments[streamIdx - 1] : null;
     const config = parseConfigFromSegment(configSegment);
     const type = segments[streamIdx + 1];
-    const id = decodeURIComponent(segment    const id  2].repla    const id = decodeURIComponent(seg const rdKey = (config.rdKey || '').trim();
+    const id = decodeURIComponent(segments[streamIdx + 2].replace(/\.json$/i, ''));
+
+    try {
+      const rdKey = (config.rdKey || '').trim();
       const rawStreams = await fetchFromAllScrapers(type, id, rdKey);
-      const showAllFallback = config.mode === 'Català prim      const sdi      cons    const scored = rawStreams
+      const showAllFallback = config.mode === 'Català primer + altres idiomes';
+
+      const scored = rawStreams
         .map((stream) => ({ stream, score: scoreCatalanStream(stream) }))
-        .        .        .        .        .        .        .        .        .        .     a.score)
+        .filter((item) => showAllFallback || item.score > 0)
+        .sort((a, b) => b.score - a.score)
         .map(({ stream, score }) => {
           if (score === 0) return stream;
-          const badge = score === 2 ? '[CATALÀ]'          const badge = score === 2 ? '[CATALÀ]'       eam,
+          const badge = score === 2 ? '[CATALÀ]' : '[CAT / DUAL]';
+          return {
+            ...stream,
             name: `${badge} ${stream.name || 'Stream'}`,
             behaviorHints: {
               ...stream.behaviorHints,
